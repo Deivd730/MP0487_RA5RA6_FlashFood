@@ -44,6 +44,11 @@ if (isset($_SESSION['error'])) {
                     <div class="moverInput">
                         <label for="confirmPass">Confirmar contraseña:</label><br>
                         <input type="password" required id="confirm_password" name="confirm_password" placeholder="Confirma la contraseña..." required>
+                    </div>                
+
+                    <div class="moverInput">
+                        <label for="fecha">Fecha de nacimiento:</label><br>
+                        <input type="date" required id="fecha_nacimiento" name="fecha_nacimiento" required>
                     </div>
 
                     <div class="moureBotons">

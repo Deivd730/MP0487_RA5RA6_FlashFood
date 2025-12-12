@@ -6,13 +6,10 @@ if (isset($_SESSION['error'])) {
     echo "<h1 style='color: red;'>{$_SESSION['error']}</h1>";
     unset($_SESSION['error']); // Eliminar el mensaje de error después de mostrarlo
 }
-
-
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
-
 
 <head>
     <meta charset="UTF-8">
@@ -28,20 +25,34 @@ if (isset($_SESSION['error'])) {
 
 <body>
     <?php
+    // Recuperar datos de la sesión para pre-rellenar el formulario
     $mail = isset($_SESSION['user']) ? $_SESSION['user'] : '';
     $password = isset($_SESSION['password']) ? $_SESSION['password'] : '';
+    $fecha = isset($_SESSION['fecha_nacimiento']) ? $_SESSION['fecha_nacimiento'] : '';
     ?>
     <div class="container">
         <div class="center">
             <form id="updateProfileForm" action="../controller/UserController.php" method="POST">
                 <h1>EDITAR PERFIL</h1>
-                <img id="logo" src="../ASSETS/IMG/findurmusic.png" alt="logo" alt="logo" width="210" height="200">
+                <!-- Corregido: ruta de assets y eliminado alt duplicado -->
+                <img id="logo" src="../assets/img/findurmusic.png" alt="logo" width="210" height="200">
+                
                 <div class="center_text">
+                    <!-- Campo Email -->
                     <div class="moverInput">
                         <label>Modificar Email:</label><br>
                         <input id="usuario" type="text" placeholder="Introduce el nuevo correo..." name="new_username"
                             value="<?php echo $mail;?>" required>
                     </div>
+
+                    <!-- NUEVO CAMPO: Fecha de Nacimiento -->
+                    <div class="moverInput">
+                        <label>Modificar Fecha de Nacimiento:</label><br>
+                        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"
+                            value="<?php echo $fecha;?>" required>
+                    </div>                    
+
+                    <!-- Campo Contraseña -->
                     <div class="moverInput">
                         <label for="pass">Modificar contraseña:</label><br>
                         <input type="password" id="pass" name="new_password"
@@ -49,7 +60,7 @@ if (isset($_SESSION['error'])) {
                             required>
                     </div>
 
-                    
+                    <!-- Botones -->
                     <input type="submit" value="Update" name="update">
                     <input type="button" value="Update Ajax" name="updateAjax" id="updateAjax">
                     <input type="reset" value="Clear form">
@@ -64,8 +75,5 @@ if (isset($_SESSION['error'])) {
         </div>
     </div>
 
-
 </body>
-
-
 </html>
